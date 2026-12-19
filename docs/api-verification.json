@@ -1,0 +1,297 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/dishes",
+    "request": {
+      "name": "Борщ",
+      "category": "Супы",
+      "price": 250.5
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Борщ",
+      "category": "Супы",
+      "price": 250.5
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/dishes",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Борщ",
+        "category": "Супы",
+        "price": 250.5
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/dishes",
+    "request": {
+      "name": " ",
+      "category": "Супы",
+      "price": 10
+    },
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "Name": [
+          "The Name field is required."
+        ]
+      },
+      "traceId": "00-7c747a203104b47dcc72120248e4b75f-0e5ea4bcbc45e7e6-00"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/dishes",
+    "request": {
+      "name": "Плов",
+      "category": "Горячее",
+      "price": 1.001
+    },
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "Цена должна быть от 0 до 1000000 рублей с точностью до копейки",
+      "status": 400
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/orders",
+    "request": {
+      "items": []
+    },
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "Items": [
+          "The field Items must be a string or array type with a minimum length of '1'."
+        ]
+      },
+      "traceId": "00-cb5f3685c1f859679762f0d48b01b92f-98c1c14abf552c03-00"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/orders",
+    "request": {
+      "items": [
+        {
+          "dishId": 999999,
+          "quantity": 1
+        }
+      ]
+    },
+    "status": 404,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Блюдо №999999 не найдено",
+      "status": 404
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/orders",
+    "request": {
+      "items": [
+        {
+          "dishId": 1,
+          "quantity": 2
+        }
+      ]
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "createdAtUtc": "2026-12-19T11:56:46.8362866Z",
+      "status": "New",
+      "items": [
+        {
+          "dishId": 1,
+          "dishName": "Борщ",
+          "quantity": 2,
+          "unitPrice": 250.5,
+          "total": 501
+        }
+      ],
+      "total": 501
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/dishes/1",
+    "request": {
+      "name": "Борщ",
+      "category": "Супы",
+      "price": 300
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Борщ",
+      "category": "Супы",
+      "price": 300
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/orders/1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 1,
+      "createdAtUtc": "2026-12-19T11:56:46.8362866",
+      "status": "New",
+      "items": [
+        {
+          "dishId": 1,
+          "dishName": "Борщ",
+          "quantity": 2,
+          "unitPrice": 250.5,
+          "total": 501
+        }
+      ],
+      "total": 501
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/dishes/1",
+    "request": null,
+    "status": 409,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+      "title": "Блюдо используется в заказах",
+      "status": 409
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/orders/1/status",
+    "request": {
+      "status": "Completed"
+    },
+    "status": 409,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+      "title": "Недопустимый переход статуса заказа",
+      "status": 409
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/orders/1/status",
+    "request": {
+      "status": "Preparing"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "createdAtUtc": "2026-12-19T11:56:46.8362866",
+      "status": "Preparing",
+      "items": [
+        {
+          "dishId": 1,
+          "dishName": "Борщ",
+          "quantity": 2,
+          "unitPrice": 250.5,
+          "total": 501
+        }
+      ],
+      "total": 501
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/orders/1/status",
+    "request": {
+      "status": "Completed"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "createdAtUtc": "2026-12-19T11:56:46.8362866",
+      "status": "Completed",
+      "items": [
+        {
+          "dishId": 1,
+          "dishName": "Борщ",
+          "quantity": 2,
+          "unitPrice": 250.5,
+          "total": 501
+        }
+      ],
+      "total": 501
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/orders",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "createdAtUtc": "2026-12-19T11:56:46.8362866",
+        "status": "Completed",
+        "items": [
+          {
+            "dishId": 1,
+            "dishName": "Борщ",
+            "quantity": 2,
+            "unitPrice": 250.5,
+            "total": 501
+          }
+        ],
+        "total": 501
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/dishes",
+    "request": {
+      "name": "Чай",
+      "category": "Напитки",
+      "price": 80
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "name": "Чай",
+      "category": "Напитки",
+      "price": 80
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/dishes/2",
+    "request": null,
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/dishes/2",
+    "request": null,
+    "status": 404,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Блюдо не найдено",
+      "status": 404
+    }
+  }
+]
